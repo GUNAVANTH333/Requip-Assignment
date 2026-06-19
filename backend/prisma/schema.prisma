@@ -1,0 +1,42 @@
+// Prisma schema for the User Management API.
+// Postgres datasource; client generated to node_modules/@prisma/client.
+
+generator client {
+  provider = "prisma-client-js"
+}
+
+datasource db {
+  provider = "postgresql"
+  url      = env("DATABASE_URL")
+}
+
+model User {
+  id String @id @default(uuid())
+
+  // Core profile
+  name             String
+  email            String  @unique
+  primaryMobile    String
+  secondaryMobile  String?
+  // PII stored as plaintext per project decision (validated + unique, never returned in API responses).
+  aadhaar          String  @unique
+  pan              String  @unique
+  dateOfBirth      DateTime
+  placeOfBirth     String
+  currentAddress   String
+  permanentAddress String
+
+  // Soft delete
+  isDeleted Boolean   @default(false)
+  deletedAt DateTime?
+
+  // Audit / tracing (populated from the JWT subject)
+  createdBy String?
+  updatedBy String?
+  createdAt DateTime @default(now())
+  updatedAt DateTime @updatedAt
+
+  // Pagination queries always filter isDeleted and sort by createdAt.
+  @@index([isDeleted, createdAt])
+  @@map("users")
+}
