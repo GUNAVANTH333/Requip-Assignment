@@ -11,9 +11,13 @@
     "prisma:generate": "prisma generate",
     "migrate:dev": "prisma migrate dev",
     "migrate:deploy": "prisma migrate deploy",
+    "seed": "prisma db seed",
     "lint": "eslint .",
     "test": "jest",
-    "test:integration": "jest --config jest.integration.config.ts --runInBand"
+    "test:integration": "jest --config jest.integration.config.js --runInBand"
+  },
+  "prisma": {
+    "seed": "tsx prisma/seed.ts"
   },
   "engines": {
     "node": ">=20"
