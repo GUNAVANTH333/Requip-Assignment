@@ -3,6 +3,7 @@ import helmet from 'helmet';
 import cors from 'cors';
 import { env } from './config/env';
 import { errorHandler, notFoundHandler } from './middleware/error';
+import authRoutes from './modules/auth/auth.routes';
 
 // Builds the Express app WITHOUT calling listen(). Keeping app construction
 // separate from server startup lets supertest import the app directly,
@@ -31,9 +32,9 @@ export function createApp(): Express {
     res.json({ status: 'ok' });
   });
 
-  // API routes are mounted in later steps:
-  //   app.use('/api/v1/auth', authRoutes);
-  //   app.use('/api/v1/users', usersRoutes);
+  // API routes.
+  app.use('/api/v1/auth', authRoutes);
+  // app.use('/api/v1/users', usersRoutes); // mounted in a later step
 
   // 404 + centralized error handling go last.
   app.use(notFoundHandler);
