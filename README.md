@@ -146,6 +146,3 @@ DATABASE_URL="postgresql://USER@localhost:5432/requip_users_test?schema=public" 
 - **Frontend (Vercel):** `<https://your-frontend.vercel.app>`
 - **Backend (Render):** `<https://your-backend.onrender.com>`
 
----
-
-See [NOTES.md](./NOTES.md) for assumptions, learnings, and design rationale.
